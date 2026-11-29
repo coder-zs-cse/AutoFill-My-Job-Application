@@ -16,6 +16,15 @@ object SpikeSnapshot {
             SnapshotQuestion("q_phone", "+91 98765 43210", listOf("phone number", "mobile number", "contact number", "phone")),
             SnapshotQuestion("q_current_ctc", "12 LPA", listOf("current ctc", "present ctc", "current salary")),
             SnapshotQuestion("q_expected_ctc", "15 LPA", listOf("expected ctc", "expected salary", "salary expectation")),
+            SnapshotQuestion("q_grad_year", "2023", listOf("year of graduation", "graduation year", "year passed out")),
+            SnapshotQuestion(
+                "q_college",
+                "National Institute of Technology, Goa",
+                listOf("college", "university", "college/ university", "college or university"),
+            ),
+            SnapshotQuestion("q_experience", "2", listOf("years of experience", "experience in years", "total experience")),
+            SnapshotQuestion("q_current_company", "Acme Technologies", listOf("current company", "present company", "employer")),
+            SnapshotQuestion("q_designation", "Software Engineer", listOf("current designation", "designation", "job title", "position title")),
         ),
     )
 }

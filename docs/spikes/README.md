@@ -82,3 +82,30 @@ Pull it with `adb pull /sdcard/fillmate-spike.mp4` and keep it out of git unless
 
 Commit the three dumps under `docs/spikes/assist-structure/`. Phase 1 is done when the recording shows the
 fill and the dumps are committed.
+
+## 8. Accessibility dump (Google Forms label gap)
+
+Autofill AssistStructure on Google Forms often exposes every short-answer as `label=Your answer`
+(no question title). The debug APK also ships **Fillmate Assist**, an AccessibilityService with a
+Bitwarden-style ongoing notification. Tapping **Autofill** dismisses the shade, dumps the full
+`AccessibilityNodeInfo` tree to logcat (`FillmateA11y`), and attempts a best-effort fill via
+`ACTION_SET_TEXT` using the same snapshot/resolver as AutofillService.
+
+### Enable
+1. Install the debug APK (`./gradlew :app:installDebug`).
+2. Settings → Accessibility → **Fillmate Assist** → turn on (read the system warning; this is a spike).
+3. On Android 13+: allow notifications for Fillmate if the ongoing tile does not appear
+   (`adb shell appops set ai.fillmate POST_NOTIFICATIONS allow` or App info → Notifications).
+4. You should see an ongoing notification: **Fillmate Assist** / action **Autofill**.
+
+### Capture
+Open the Google Form in Chrome (form visible, not the Fillmate app). Then:
+```bash
+adb logcat -c
+adb logcat -v time -s FillmateA11y:D | tee docs/spikes/a11y-structure/google-form.txt
+```
+Pull down the shade → tap **Autofill** (or the notification body). Wait for the toast
+`Fillmate dumped a11y tree`. Stop logcat with Ctrl-C.
+
+Compare with `docs/spikes/assist-structure/google-form.txt`: look for editable nodes plus nearby
+`text=` values that match your question titles (`Email`, `Full name`, …).

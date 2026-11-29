@@ -4,4 +4,15 @@
     <string name="suggestion_semantic">Similar saved question</string>
     <string name="suggestion_ai">AutoFill with AI</string>
     <string name="suggestion_later">Save for later</string>
+
+    <!-- Accessibility spike (Bitwarden-style notification) -->
+    <string name="fillmate_a11y_label">Fillmate Assist</string>
+    <string name="fillmate_a11y_description">Allows Fillmate to scan the screen when you tap Autofill in the notification, read form field labels from accessibility data, and attempt best-effort fill in Chrome. Spike builds also dump the tree to logcat for debugging.</string>
+    <string name="fillmate_a11y_channel_name">Fillmate Assist</string>
+    <string name="fillmate_a11y_channel_description">Ongoing control to scan and autofill the current screen</string>
+    <string name="fillmate_a11y_notification_title">Fillmate Assist</string>
+    <string name="fillmate_a11y_notification_text">Tap Autofill to scan and fill this screen</string>
+    <string name="fillmate_a11y_action_autofill">Autofill</string>
+    <string name="fillmate_a11y_debug_only">Fillmate a11y autofill is debug-only</string>
+    <string name="fillmate_a11y_failed">Fillmate a11y scan or fill failed</string>
 </resources>

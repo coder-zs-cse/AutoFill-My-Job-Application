@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Android 13+: ongoing Autofill notification needs runtime grant (spike: grant in app settings). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application>
         <!-- The system binds to this; only the OS may (BIND_AUTOFILL_SERVICE). -->
         <service
@@ -12,6 +15,20 @@
             <meta-data
                 android:name="android.autofill"
                 android:resource="@xml/autofill_service" />
+        </service>
+
+        <!-- Spike: Bitwarden-style notification → dump AccessibilityNodeInfo tree (logcat FillmateA11y). -->
+        <service
+            android:name="ai.fillmate.autofill.a11y.FillmateAccessibilityService"
+            android:label="@string/fillmate_a11y_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service" />
         </service>
 
         <!-- Launched through Dataset authentication (IntentSender) over Chrome. -->
